@@ -1,0 +1,11 @@
+[project]
+name = "pytauri-hello02"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pyinstaller>=6.16.0",
+    "pytauri>=0.8.0",
+    "pytauri-wheel>=0.8.0",
+]

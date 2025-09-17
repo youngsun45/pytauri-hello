@@ -1,0 +1,11 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+wheels/
+*.egg-info
+GITHUB_GUIDE.md
+hello-pytauri.spec
+
+# Virtual environments
+.venv

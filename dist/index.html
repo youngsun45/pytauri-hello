@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello PyTauri</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hello PyTauri 应用</h1>
+        <button id="helloButton">点击我</button>
+    </div>
+
+    <script>
+        let helloButton;
+        let messageContainer;
+
+        async function sayHello() {
+            try {
+                // 使用pyInvoke调用Python后端
+                const message = await window.__TAURI__.pytauri.pyInvoke('say_hello');
+                messageContainer.textContent = message;
+            } catch (error) {
+                console.error('Error:', error);
+                messageContainer.textContent = '发生错误: ' + (error.message || error.toString());
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            helloButton = document.querySelector("#helloButton");
+            messageContainer = document.createElement("div");
+            messageContainer.style.marginTop = "20px";
+            messageContainer.style.padding = "10px";
+            messageContainer.style.backgroundColor = "#f8f9fa";
+            messageContainer.style.borderRadius = "5px";
+            messageContainer.style.border = "1px solid #dee2e6";
+            
+            helloButton.parentNode.appendChild(messageContainer);
+            
+            helloButton.addEventListener('click', sayHello);
+        });
+    </script>
+</body>
+</html>
